@@ -64,7 +64,8 @@ public class GameManager : MonoBehaviour
 
         if (chatPanel != null)
         {
-            chatPanel.SetActive(true);
+            bool isChat = mode == Mode.Chat;
+            chatPanel.SetActive(isChat);
 
             Transform runtimeRoot = chatPanel.transform.Find("Deadcord_RuntimeUI");
             if (runtimeRoot != null)
@@ -72,22 +73,20 @@ public class GameManager : MonoBehaviour
                 CanvasGroup cg = runtimeRoot.GetComponent<CanvasGroup>();
                 if (cg == null) cg = runtimeRoot.gameObject.AddComponent<CanvasGroup>();
 
-                if (mode == Mode.Chat)
-                {
-                    cg.alpha = 1f;
-                    cg.interactable = true;
-                    cg.blocksRaycasts = true;
-                    Cursor.visible = true;
-                    Cursor.lockState = CursorLockMode.None;
-                }
-                else
-                {
-                    cg.alpha = 0f;
-                    cg.interactable = false;
-                    cg.blocksRaycasts = false;
-                    Cursor.visible = false;
-                    Cursor.lockState = CursorLockMode.Locked;
-                }
+                cg.alpha = isChat ? 1f : 0f;
+                cg.interactable = isChat;
+                cg.blocksRaycasts = isChat;
+            }
+
+            if (isChat)
+            {
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+            }
+            else
+            {
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
             }
         }
     }

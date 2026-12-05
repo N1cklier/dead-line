@@ -31,7 +31,6 @@ public class PlayerHunger : MonoBehaviour
 
     [Header("÷вета шкалы")]
     public Color normalColor = Color.green;
-    public Color warningColor = new Color(1f, 0.5f, 0f);
     public Color criticalColor = Color.red;
 
     private bool isPlayerNearFridge = false;
@@ -114,7 +113,6 @@ public class PlayerHunger : MonoBehaviour
         {
             float ratio = maxSatiety > 0f ? currentSatiety / maxSatiety : 0f;
             if (ratio > warningThreshold) playerSliderFillImage.color = normalColor;
-            else if (ratio > 0.15f) playerSliderFillImage.color = warningColor;
             else playerSliderFillImage.color = criticalColor;
         }
 

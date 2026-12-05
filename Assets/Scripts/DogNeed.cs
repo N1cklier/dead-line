@@ -26,7 +26,6 @@ public class DogNeed : MonoBehaviour
 
     [Header("Цвета")]
     public Color normalColor = Color.green;
-    public Color warningColor = new Color(1f, 0.5f, 0f);
     public Color criticalColor = Color.red;
 
     private bool isPlayerInTrigger = false;
@@ -127,8 +126,6 @@ public class DogNeed : MonoBehaviour
             float ratio = currentSatiety / maxSatiety;
             if (ratio > warningThreshold)
                 sliderFillImage.color = normalColor;
-            else if (ratio > 0.15f)
-                sliderFillImage.color = warningColor;
             else
                 sliderFillImage.color = criticalColor;
         }
