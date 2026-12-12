@@ -108,6 +108,7 @@ public partial class DeadcordRuntime
             _nextWaveAt += Mathf.Max(1f, wave.durationSeconds);
             RefreshInstructions();
             AddSystemMessage(wave.announcement);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayNewWave();
             RefreshStatusUI();
         }
     }

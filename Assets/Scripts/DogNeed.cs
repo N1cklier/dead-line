@@ -36,6 +36,7 @@ public class DogNeed : MonoBehaviour
     void Start()
     {
         IsCritical = false;
+        if(AudioManager.Instance != null) AudioManager.Instance.SetDogCriticalAlert(false);
         currentSatiety = maxSatiety * Mathf.Clamp01(startingSatietyPercent);
         if (dogCanvasObject != null) dogCanvasObject.SetActive(false);
 
@@ -54,6 +55,7 @@ public class DogNeed : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
         {
             IsCritical = false;
+            if (AudioManager.Instance != null) AudioManager.Instance.SetDogCriticalAlert(false);
             return;
         }
 
@@ -69,6 +71,7 @@ public class DogNeed : MonoBehaviour
             {
                 currentSatiety = maxSatiety;
                 playerHunger.hasMeatInHand = false;
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayFeedDog();
                 if (TutorialManager.Instance != null) TutorialManager.Instance.NotifyDogFed();
             }
         }
@@ -76,10 +79,8 @@ public class DogNeed : MonoBehaviour
         if (currentSatiety <= 0f)
         {
             IsCritical = false;
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.GameOver(GameManager.Instance.dogGameOverText);
-            }
+            if (AudioManager.Instance != null) AudioManager.Instance.SetDogCriticalAlert(false);
+            if (GameManager.Instance != null) GameManager.Instance.GameOver(GameManager.Instance.dogGameOverText);
             enabled = false;
             return;
         }
@@ -135,6 +136,8 @@ public class DogNeed : MonoBehaviour
     {
         float ratio = currentSatiety / maxSatiety;
         IsCritical = ratio <= warningThreshold;
+
+        if (AudioManager.Instance != null) AudioManager.Instance.SetDogCriticalAlert(IsCritical);
 
         if (warningIcon == null) return;
 

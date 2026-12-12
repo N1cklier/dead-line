@@ -174,19 +174,7 @@ public partial class DeadcordRuntime
 
     private void PlayNewMessageSound()
     {
-        if (newMessageSound == null)
-            return;
-
-        if (messageAudioSource == null)
-        {
-            messageAudioSource = GetComponent<AudioSource>();
-            if (messageAudioSource == null)
-                messageAudioSource = gameObject.AddComponent<AudioSource>();
-            messageAudioSource.playOnAwake = false;
-            messageAudioSource.spatialBlend = 0f;
-        }
-
-        messageAudioSource.PlayOneShot(newMessageSound);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayNewMessage();
     }
 
     #endregion

@@ -555,8 +555,6 @@ MonoBehaviour:
   helperDeadlineVarianceSeconds: 5
   helperTypingSeconds: 9.5
   maxStoredMessages: 160
-  newMessageSound: {fileID: 0}
-  messageAudioSource: {fileID: 0}
   interfaceFont: {fileID: 12800000, guid: e48aacf34ac6c7241b142eb84f6d9a4e, type: 3}
   fontScale: 1
   hideOldPanelChildren: 1
@@ -2344,6 +2342,80 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1197620485}
   m_SourcePrefab: {fileID: 100100000, guid: 8a95c75a204619245889d53ab3d9befd, type: 3}
+--- !u!1 &946223796
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 946223798}
+  - component: {fileID: 946223797}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &946223797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946223796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa82617422cc21048886e9664b66d677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  newMessageClip: {fileID: 8300000, guid: 57ffda874f2e11d41854595938ca66fd, type: 3}
+  successActionClip: {fileID: 8300000, guid: 66dd91daefeecb944957affa52ff77b8, type: 3}
+  errorActionClip: {fileID: 8300000, guid: 601491588cc5378429ebdda418ea8c7b, type: 3}
+  newWaveClip: {fileID: 8300000, guid: f5f1329d92b38b649ac3863b41ee222d, type: 3}
+  dialogueClickClip: {fileID: 8300000, guid: f11c2c44fc02c6a4f8086cf00d3c8bbc, type: 3}
+  typingKeyClips:
+  - {fileID: 8300000, guid: f66f7e5da5d69fa43b0ed9d5dfd8e8c5, type: 3}
+  typingEnterClip: {fileID: 0}
+  typingVolume: 0.6
+  typingPitchVariance: 0.12
+  eatFoodClip: {fileID: 8300000, guid: 6d6d25bfc2604c842b3181e36c19e244, type: 3}
+  takeMeatClip: {fileID: 8300000, guid: 1b9cf04e0842a5b4397162e65aee0353, type: 3}
+  feedDogClip: {fileID: 8300000, guid: 78e699690db61484c8c2120e4975febe, type: 3}
+  gameOverClip: {fileID: 8300000, guid: a07688205a4c2964296a3a556e525043, type: 3}
+  footstepClip: {fileID: 8300000, guid: 29af890e17744d04eb1865be05914ce1, type: 3}
+  loopFootstepClip: 1
+  stepInterval: 0.45
+  footstepVolume: 0.7
+  dogCriticalAlertClip: {fileID: 8300000, guid: 0635011034afd104ea6360c243996514, type: 3}
+  loopDogAlert: 1
+  dogAlertRepeatInterval: 6
+  playerCriticalAlertClip: {fileID: 8300000, guid: 291fa4257b0828f48a88e49c10fdeddc, type: 3}
+  loopPlayerAlert: 1
+  playerAlertRepeatInterval: 6
+  backgroundMusicClip: {fileID: 0}
+  musicVolume: 0.35
+  ambientClips: []
+  ambientVolume: 0.5
+  ambientCheckInterval: 10
+  ambientPlayChance: 0.4
+--- !u!4 &946223798
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946223796}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.39357, y: 0.2755, z: 0.39357}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1007752680
 GameObject:
   m_ObjectHideFlags: 0
@@ -2966,7 +3038,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1350190213
 MonoBehaviour:
@@ -3191,7 +3263,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -86.27698, y: -0.000045776367}
+  m_AnchoredPosition: {x: -86.27698, y: 0}
   m_SizeDelta: {x: 7.53, y: 7.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1390094071
@@ -3710,7 +3782,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1716082083
 GameObject:
@@ -4441,3 +4513,4 @@ SceneRoots:
   - {fileID: 1883554531}
   - {fileID: 1007752681}
   - {fileID: 227293085}
+  - {fileID: 946223798}

@@ -37,11 +37,17 @@ public class PlayerMovement : MonoBehaviour
         if (!CanAct())
         {
             _moveInput = Vector3.zero;
+            if (AudioManager.Instance != null) AudioManager.Instance.SetWalking(false);
             return;
         }
 
         HandleLook();
         ReadMoveInput();
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetWalking(_moveInput.sqrMagnitude > 0.01f);
+        }
     }
 
     void FixedUpdate()

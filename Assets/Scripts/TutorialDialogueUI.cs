@@ -175,7 +175,12 @@ public class TutorialDialogueUI : MonoBehaviour
         }
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) advance = true;
 
-        if (advance) ShowNext();
+        if (advance)
+        {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayDialogueClick();
+            ShowNext();
+        }    
     }
 
     void LockControls()

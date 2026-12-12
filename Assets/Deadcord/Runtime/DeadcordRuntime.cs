@@ -21,12 +21,6 @@ public partial class DeadcordRuntime : MonoBehaviour
     [SerializeField, Min(0.1f)] private float helperTypingSeconds = 9.5f;
     [SerializeField, Min(20f)] private float maxStoredMessages = 160f;
 
-    [Header("Audio - optional; leave empty until a sound is chosen")]
-    [Tooltip("Assign a short notification clip here later. Null is safe and intentionally silent.")]
-    public AudioClip newMessageSound;
-    [Tooltip("Optional AudioSource. If empty and a clip is assigned, one is created automatically.")]
-    public AudioSource messageAudioSource;
-
     [Header("Font")]
     [Tooltip("Assign a TTF/OTF Font asset with Cyrillic glyphs (for example Noto Sans). Important for WebGL builds.")]
     [SerializeField] private Font interfaceFont;

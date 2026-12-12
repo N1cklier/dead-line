@@ -37,9 +37,12 @@ public class PlayerHunger : MonoBehaviour
     private Vector3 _warningBaseScale;
     private bool _hasWarningBaseScale = false;
 
+    private float _nextEatSoundTime;
+
     void Start()
     {
         IsCritical = false;
+        if (AudioManager.Instance != null) AudioManager.Instance.SetPlayerCriticalAlert(false);
         currentSatiety = maxSatiety * Mathf.Clamp01(startingSatietyPercent);
         hasMeatInHand = false;
 
@@ -59,6 +62,7 @@ public class PlayerHunger : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
         {
             IsCritical = false;
+            if (AudioManager.Instance != null) AudioManager.Instance.SetEatingSound(false);
             return;
         }
 
@@ -71,6 +75,11 @@ public class PlayerHunger : MonoBehaviour
         if (currentSatiety <= 0f)
         {
             IsCritical = false;
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetPlayerCriticalAlert(false);
+                AudioManager.Instance.SetEatingSound(false);
+            }
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.GameOver("ВЫ УМЕРИ С ГОЛОДУ!\nВы забыли поесть сами, работая за компьютером.");
@@ -79,17 +88,26 @@ public class PlayerHunger : MonoBehaviour
             return;
         }
 
+        bool isEatingNow = false;
+
         if (isPlayerNearFridge && Keyboard.current != null)
         {
-            if (Keyboard.current.eKey.isPressed)
+            if (Keyboard.current.eKey.isPressed && currentSatiety < maxSatiety)
             {
+                isEatingNow = true;
                 if (TutorialManager.Instance != null) TutorialManager.Instance.NotifyPlayerAte();
                 currentSatiety = Mathf.Min(maxSatiety, currentSatiety + feedSelfRate * Time.deltaTime);
             }
             else if (Keyboard.current.rKey.wasPressedThisFrame && !hasMeatInHand)
             {
                 hasMeatInHand = true;
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayTakeMeat();
             }
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetEatingSound(isEatingNow);
         }
 
         UpdateUI();
@@ -126,6 +144,11 @@ public class PlayerHunger : MonoBehaviour
     {
         float ratio = maxSatiety > 0f ? currentSatiety / maxSatiety : 0f;
         IsCritical = ratio <= warningThreshold;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetPlayerCriticalAlert(IsCritical);
+        }
 
         if (warningIcon == null) return;
 

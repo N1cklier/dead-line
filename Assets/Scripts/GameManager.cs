@@ -94,6 +94,7 @@ public class GameManager : MonoBehaviour
     public void OnError()
     {
         if (isGameOver) return;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayError();
         reputation = Mathf.Clamp(reputation - 15f, 0f, 100f);
         CheckChanges();
     }
@@ -101,6 +102,7 @@ public class GameManager : MonoBehaviour
     public void OnSuccess()
     {
         if (isGameOver) return;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySuccess();
         reputation = Mathf.Clamp(reputation + 15f, 0f, 100f);
         CheckChanges();
     }
@@ -113,8 +115,8 @@ public class GameManager : MonoBehaviour
 
     public void GameOver(string reason)
     {
-        if (isGameOver)
-            return;
+        if (isGameOver) return;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayGameOver();
         isGameOver = true;
         if (chatPanel != null) chatPanel.SetActive(false);
         Cursor.visible = true;
