@@ -75,7 +75,7 @@ public partial class DeadcordRuntime
         {
             UserData user = _users[i];
             bool alreadyOffending = _activeIncidents.Exists(inc => inc != null && !inc.resolved && inc.target == user);
-            if (!user.banned && user.mutedUntil <= _shiftElapsed && !alreadyOffending)
+            if (!user.isStory && !user.banned && user.mutedUntil <= _shiftElapsed && !alreadyOffending)
                 candidates.Add(user);
         }
         if (candidates.Count == 0)
@@ -223,5 +223,11 @@ public partial class DeadcordRuntime
         RefreshStatusUI();
     }
 
+    private UserData GetOrCreateStoryUser(string username)
+    {
+        UserData user = GetOrCreateUser(username);
+        user.isStory = true;
+        return user;
+    }
     #endregion
 }

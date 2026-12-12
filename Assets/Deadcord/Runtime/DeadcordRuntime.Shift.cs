@@ -191,7 +191,7 @@ public partial class DeadcordRuntime
                     ? storyEvent.username
                     : GenerateUsername();
 
-                UserData offender = GetOrCreateUser(offenderName);
+                UserData offender = GetOrCreateStoryUser(offenderName);
 
                 string violationText = !string.IsNullOrWhiteSpace(storyEvent.text)
                     ? storyEvent.text
@@ -205,7 +205,7 @@ public partial class DeadcordRuntime
             if (string.IsNullOrWhiteSpace(storyEvent.text) || string.IsNullOrWhiteSpace(storyEvent.username))
                 continue;
 
-            UserData user = GetOrCreateUser(storyEvent.username);
+            UserData user = GetOrCreateStoryUser(storyEvent.username);
             AddMessage(user.username, storyEvent.text, GetStoryRole(storyEvent.speakerKey));
         }
     }

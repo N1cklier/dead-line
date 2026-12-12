@@ -153,7 +153,8 @@ public partial class DeadcordRuntime : MonoBehaviour
             return;
 
         bool inChatMode = GameManager.Instance != null && GameManager.Instance.currentMode == GameManager.Mode.Chat;
-        if (inChatMode && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (inChatMode && Keyboard.current != null &&
+           (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.tabKey.wasPressedThisFrame))
         {
             CloseDeadcord();
             return;
@@ -162,7 +163,7 @@ public partial class DeadcordRuntime : MonoBehaviour
         if (_shiftEnded)
             return;
 
-        if (!_shiftAccepted)// без подтверждения смена не начнётся
+        if (!_shiftAccepted)
         {
             if (inChatMode)
                 RefreshStatusUI();
@@ -292,6 +293,7 @@ public partial class DeadcordRuntime : MonoBehaviour
         public int colorIndex;
         public bool banned;
         public float mutedUntil;
+        public bool isStory;
     }
 
     private class ChatMessage
